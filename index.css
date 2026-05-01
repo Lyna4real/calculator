@@ -1,0 +1,13 @@
+div{
+    display: flex;
+    flex-wrap: wrap;
+    width:30vw;
+}
+button{
+    width:10vw;
+}
+p{
+    width: 30vw;
+    height: 5vh;
+    background-color: lightgray;
+}
