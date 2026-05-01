@@ -101,3 +101,15 @@ operators[3].addEventListener('click', ()=> updateOp('*'));
 let equalsBtn=document.querySelector('.result');
 
 equalsBtn.addEventListener('click', ()=>operate())
+
+let clearBtn= document.querySelector('.clearer')
+
+function clearing(){
+    var1='';
+    arr1=[];
+    var2='';
+    arr2=[];
+    operator='';
+    displayer.innerText='';
+}
+clearBtn.addEventListener('click', ()=>clearing())
