@@ -1,17 +1,21 @@
 //operations
 function add(a,b){
+    displayer.innerText=(a+b)
 return(a+b)
 }
 
 function substract(a, b){
+    displayer.innerText=(a-b)
 return(a-b)
 }
 
 function devide(a, b){
+    displayer.innerText=(a/b)
 return(a/b)
 }
 
 function multiply(a, b){
+    displayer.innerText=(a*b)
 return(a*b)
 }
 
@@ -38,6 +42,9 @@ function operate () {
         return(multiply(var1,var2))
     }
 }
+
+let displayer=document.querySelector('p');
+
 //referencing the numbers buttons
 let NumButtons=document.querySelectorAll('.number');
 
@@ -57,10 +64,12 @@ function varsUpdater(num){
     if(operator===''){
         arr1.push(num)
         var1=Number(arr1.join(''))
+        displayer.textContent=`${var1}`;
     }
     if(operator!==''){
         arr2.push(num)
         var2=Number(arr2.join(''))
+        displayer.innerText=`${var2}`
     }
 }
 
@@ -80,9 +89,15 @@ NumButtons[9].addEventListener('click', ()=> varsUpdater(0));
 function updateOp(op){
     if(var1!==''){
         operator=op;
+        displayer.innerText=`${op}`
     }
 }
 operators[0].addEventListener('click', ()=> updateOp('+'));
 operators[1].addEventListener('click', ()=> updateOp('-'));
 operators[2].addEventListener('click', ()=> updateOp('/'));
 operators[3].addEventListener('click', ()=> updateOp('*'));
+
+
+let equalsBtn=document.querySelector('.result');
+
+equalsBtn.addEventListener('click', ()=>operate())
