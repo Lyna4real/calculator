@@ -34,32 +34,41 @@ function operate () {
         
     }
     if (operator==='+'){
+        console.log(`operator in the operate function=+`)
         return(add(var1,var2))
     }
     if(operator==='-'){
+        console.log(`operator in the operate function=-`)
         return(substract(var1,var2))
     }
     if(operator==='/'){
+        if(var2===0){
+            alert('error')
+            displayer.innerText='error'
+        }
+        console.log(`operator in the operate function=/`)
         return(devide(var1,var2))
+        
     }
     if(operator==='*'){
+        console.log(`operator in the operate function=*`)
         return(multiply(var1,var2))
     }
 }
 
 // updating the operator
 function updateOp(op){
-    operator=op;
     if(var1!==''){
-        displayer.innerText=`${op}`;
         if(var2!==''){
             operate();
-            var1=operate();
+            let acc=operate()
+            var1=acc;
+            displayer.innerText=`${var1}`;
             arr2=[];
             var2='';
-            displayer.innerText=` ${var1} ${op}`;
         }
-    
+        operator=op;
+        displayer.innerText=`${var1}${op}`;
         }
     }
 
