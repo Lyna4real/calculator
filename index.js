@@ -29,6 +29,10 @@ let arr2=[];
 
 //the function that calculates
 function operate () {
+    if(operator!=='' && var2===''){
+        alert('error')
+        
+    }
     if (operator==='+'){
         return(add(var1,var2))
     }
@@ -42,6 +46,37 @@ function operate () {
         return(multiply(var1,var2))
     }
 }
+
+// updating the operator
+function updateOp(op){
+    operator=op;
+    if(var1!==''){
+        displayer.innerText=`${op}`;
+        if(var2!==''){
+            operate();
+            var1=operate();
+            arr2=[];
+            var2='';
+            displayer.innerText=` ${var1} ${op}`;
+        }
+    
+        }
+    }
+
+//updating the variables
+function varsUpdater(num){
+    if(operator===''){
+        arr1.push(num)
+        var1=Number(arr1.join(''))
+        displayer.textContent=`${var1}`;
+    }
+    if(operator!==''){
+        arr2.push(num)
+        var2=Number(arr2.join(''))
+        displayer.innerText=`${var2}`
+    }
+}
+
 
 let displayer=document.querySelector('p');
 
@@ -59,19 +94,7 @@ let operatorsArr= Array.from(operators)
 
 
 
-//updating the variables
-function varsUpdater(num){
-    if(operator===''){
-        arr1.push(num)
-        var1=Number(arr1.join(''))
-        displayer.textContent=`${var1}`;
-    }
-    if(operator!==''){
-        arr2.push(num)
-        var2=Number(arr2.join(''))
-        displayer.innerText=`${var2}`
-    }
-}
+
 
 
 NumButtons[0].addEventListener('click', ()=> varsUpdater(1));
@@ -85,13 +108,7 @@ NumButtons[7].addEventListener('click', ()=> varsUpdater(8));
 NumButtons[8].addEventListener('click', ()=> varsUpdater(9));
 NumButtons[9].addEventListener('click', ()=> varsUpdater(0));
 
-// updating the operator
-function updateOp(op){
-    if(var1!==''){
-        operator=op;
-        displayer.innerText=`${op}`
-    }
-}
+
 operators[0].addEventListener('click', ()=> updateOp('+'));
 operators[1].addEventListener('click', ()=> updateOp('-'));
 operators[2].addEventListener('click', ()=> updateOp('/'));
